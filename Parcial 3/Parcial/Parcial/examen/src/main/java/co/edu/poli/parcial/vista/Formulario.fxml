@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<AnchorPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="co.edu.poli.parcial.controlador.FormularioControlador"
+            prefWidth="740" prefHeight="700">
+
+    <children>
+
+        <!-- TITULO -->
+        <Label text="Gestión de Obras de Arte"
+               layoutX="240" layoutY="15"
+               style="-fx-font-size:16px; -fx-font-weight:bold;" />
+
+        <!-- FORMULARIO -->
+        <Label text="Código:" layoutX="20" layoutY="60"/>
+        <TextField fx:id="txtCodigo" layoutX="130" layoutY="55" prefWidth="200"/>
+
+        <Label text="Título:" layoutX="20" layoutY="100"/>
+        <TextField fx:id="txtTitulo" layoutX="130" layoutY="95" prefWidth="200"/>
+
+        <Label text="Año:" layoutX="370" layoutY="60"/>
+        <TextField fx:id="txtAnio" layoutX="430" layoutY="55" prefWidth="120"/>
+
+        <Label text="Dimensiones:" layoutX="370" layoutY="100"/>
+        <TextField fx:id="txtDuracion" layoutX="460" layoutY="95" prefWidth="120"/>
+
+        <Label text="Artista:" layoutX="20" layoutY="140"/>
+        <TextField fx:id="txtDirector" layoutX="130" layoutY="135" prefWidth="200"/>
+
+        <Label text="Técnica (Pintura):" layoutX="370" layoutY="140"/>
+        <TextField fx:id="txtGenero" layoutX="500" layoutY="135" prefWidth="150"/>
+
+        <Label text="Material (Escultura):" layoutX="20" layoutY="180"/>
+        <TextField fx:id="txtTemporadas" layoutX="150" layoutY="175" prefWidth="100"/>
+
+        <Label text="Tipo:" layoutX="370" layoutY="180"/>
+        <ComboBox fx:id="cmbTipo" layoutX="430" layoutY="175" prefWidth="140" />
+
+        <!-- BOTONES -->
+        <Button text="Crear" layoutX="20" layoutY="230" prefWidth="120" onAction="#accionCrear"/>
+        <Button text="Buscar" layoutX="160" layoutY="230" prefWidth="120" onAction="#accionBuscar"/>
+        <Button text="Modificar" layoutX="300" layoutY="230" prefWidth="120" onAction="#accionModificar"/>
+        <Button text="Eliminar" layoutX="440" layoutY="230" prefWidth="120" onAction="#accionEliminar"/>
+        <Button text="Listar" layoutX="580" layoutY="230" prefWidth="120" onAction="#accionListar"/>
+
+        <Button text="Guardar" layoutX="150" layoutY="270" prefWidth="160" onAction="#accionSerializar"/>
+        <Button text="Cargar" layoutX="350" layoutY="270" prefWidth="160" onAction="#accionDeserializar"/>
+
+        <!-- TABLA -->
+        <TableView fx:id="tabla"
+                   layoutX="20" layoutY="330"
+                   prefWidth="700" prefHeight="330">
+
+            <columns>
+                <TableColumn fx:id="colCodigo" text="Código" prefWidth="80"/>
+                <TableColumn fx:id="colTitulo" text="Título" prefWidth="180"/>
+                <TableColumn fx:id="colAnio" text="Año" prefWidth="70"/>
+                <TableColumn fx:id="colDirector" text="Artista" prefWidth="120"/>
+                <TableColumn fx:id="colTipo" text="Tipo" prefWidth="80"/>
+                <TableColumn fx:id="colExtra" text="Técnica / Material" prefWidth="140"/>
+            </columns>
+
+        </TableView>
+
+    </children>
+
+    <padding>
+        <Insets top="10" left="10" right="10" bottom="10"/>
+    </padding>
+
+</AnchorPane>
